@@ -19,13 +19,14 @@ use crate::{
 
 pub use data::{Data, Item};
 
+mod back;
 mod data;
 mod editor;
 mod game;
 mod storage;
 mod strings;
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 enum Screen {
     MainMenu,
     Playing,
@@ -71,7 +72,7 @@ pub fn App() -> impl IntoView {
                 <button on:click=move |_| set_screen(Editing)>"Edit Questions"</button>
             </div>
         }),
-        Playing => EitherOf3::B(view! { <Game data /> }),
-        Editing => EitherOf3::C(view! { <Editor data /> }),
+        Playing => EitherOf3::B(view! { <Game data set_screen /> }),
+        Editing => EitherOf3::C(view! { <Editor data set_screen/> }),
     }
 }

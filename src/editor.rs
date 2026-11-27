@@ -7,12 +7,12 @@ use leptos::{
 use web_sys::{HtmlDivElement, HtmlTextAreaElement};
 
 use crate::{
-    Data,
+    Data, Screen, back,
     data::serde::{Error, LineOutput, PromptPiece, parse_prompt},
 };
 
 #[component]
-pub fn editor(data: RwSignal<Data>) -> impl IntoView {
+pub fn editor(data: RwSignal<Data>, set_screen: WriteSignal<Screen>) -> impl IntoView {
     let text = RwSignal::new(data.with_untracked(Data::serialize));
 
     let node_div = NodeRef::new();
@@ -49,6 +49,7 @@ pub fn editor(data: RwSignal<Data>) -> impl IntoView {
     };
 
     view! {
+        <back::Button set_screen/>
         <div id="highlighted" node_ref=node_div>
             {lines}
         </div>

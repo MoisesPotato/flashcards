@@ -3,9 +3,12 @@ use std::num::NonZeroUsize;
 use leptos::{either::EitherOf3, ev::SubmitEvent, html, logging::error, prelude::*};
 use web_sys::{HtmlElement, console};
 
-use crate::data::{
-    Data,
-    Outcome::{Almost, Correct, Wrong},
+use crate::{
+    Screen, back,
+    data::{
+        Data,
+        Outcome::{Almost, Correct, Wrong},
+    },
 };
 
 #[derive(Debug, Clone)]
@@ -16,7 +19,7 @@ enum AnswerStatus {
 }
 
 #[component]
-pub fn Game(data: RwSignal<Data>) -> impl IntoView {
+pub fn Game(data: RwSignal<Data>, set_screen: WriteSignal<Screen>) -> impl IntoView {
     let question = RwSignal::new(data.with_untracked(super::data::Data::pick_one));
     let prev_question = RwSignal::new(AnswerStatus::None);
     let prev_prev_question = RwSignal::new(AnswerStatus::None);
@@ -125,7 +128,7 @@ pub fn Game(data: RwSignal<Data>) -> impl IntoView {
     });
 
     view! {
-        // {preanswer}
+        <back::Button set_screen/>
         <p class="streak">"Streak: "{streak}</p>
         <ForEnumerate
             each=prev_and_current
@@ -241,11 +244,7 @@ fn attempts(correct: usize, total: usize) -> impl IntoView {
 
     view! {
         <div class="attempts">
-            Attempts:
-            <div class="attempts-sector" style=style></div>
-            {correct}
-            /
-            {total}
+            Attempts: <div class="attempts-sector" style=style></div> {correct}/ {total}
         </div>
     }
 }
@@ -271,8 +270,10 @@ fn streak_div(streak: usize) -> impl IntoView {
 
     view! {
         <div class="streak">
-        <span class="fire" style=style>"🔥"</span>
-        {streak}
+            <span class="fire" style=style>
+                "🔥"
+            </span>
+            {streak}
         </div>
     }
 }
