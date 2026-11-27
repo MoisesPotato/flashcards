@@ -92,6 +92,12 @@ body {
     color: #600;
 }
 
+.correct .correct_wrong {
+    font-size: large;
+    padding: 0.4em;
+    border-radius: 1em;
+}
+
 .answer-box {
     padding: 6px;
     gap: 10px;
@@ -306,4 +312,27 @@ body {
     --sel0: #e7d2be;
     --sel1: #a4c1c2;
 
+}
+
+.attempts-sector {
+    border-radius: 50%;
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    margin-right: 3px;
+    margin-left: 3px;
+}
+
+.attempts,
+.streak {
+    display: inline-block;
+    border: 1px solid var(--fg2);
+    border-radius: 22px;
+    padding: 4px 10px 4px 10px;
+    background: var(--white);
+    height: 22px;
+}
+
+.streak {
+    overflow: visible;
 }

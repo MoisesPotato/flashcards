@@ -80,6 +80,7 @@ pub fn Game(data: RwSignal<Data>) -> impl IntoView {
                     Almost => unreachable!("Already checked"),
                     Wrong => {
                         item.streak = 0;
+                        item.errors += 1;
                         streak.set(0);
                         prev_prev_question.set(prev_question.get());
                         prev_question.set(AnswerStatus::Wrong(question()));
@@ -192,7 +193,7 @@ fn card(
             let total = item.attempts;
             let streak = item.streak;
             Some(
-                view! { <div class="summary">"Overall: "{correct}"/"{total}", Streak "{streak}</div> },
+                view! { <div class="summary">{attempts(correct, total)}{streak_div(streak)}</div> },
             )
         } else {
             None
@@ -227,6 +228,44 @@ fn card(
 
             <h1 node_ref=question_elt>{prompt}</h1>
             {summary}
+        </div>
+    }
+}
+
+fn attempts(correct: usize, total: usize) -> impl IntoView {
+    let angle = 360. * (1. - (correct as f32) / (total as f32));
+
+    let style = format!(
+        "background: conic-gradient(transparent 0deg {angle:.1}deg, #5269df {angle:.1}deg 360deg);"
+    );
+
+    view! {
+        <div class="attempts">
+            Attempts:
+            <div class="attempts-sector" style=style></div>
+            {correct}
+            /
+            {total}
+        </div>
+    }
+}
+
+fn streak_div(streak: usize) -> impl IntoView {
+    let font_size = match streak {
+        0 => "0",
+        1..3 => "0.5em",
+        3..10 => "1em",
+        10..20 => "1.2em",
+        20..100 => "1.5em",
+        _ => "2em",
+    };
+
+    let style = format!("font-size: {font_size}");
+
+    view! {
+        <div class="streak">
+        <span class="fire" style=style>"🔥"</span>
+        {streak}
         </div>
     }
 }
