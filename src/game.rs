@@ -236,7 +236,7 @@ fn attempts(correct: usize, total: usize) -> impl IntoView {
     let angle = 360. * (1. - (correct as f32) / (total as f32));
 
     let style = format!(
-        "background: conic-gradient(transparent 0deg {angle:.1}deg, #5269df {angle:.1}deg 360deg);"
+        "background: conic-gradient(var(--wrong) 0deg {angle:.1}deg, var(--shiny-green-half) {angle:.1}deg 360deg);"
     );
 
     view! {
@@ -250,17 +250,24 @@ fn attempts(correct: usize, total: usize) -> impl IntoView {
     }
 }
 
+fn lerp(inputs: (f32, f32), outputs: (f32, f32), x: usize) -> f32 {
+    let x = x as f32;
+
+    (x - inputs.0) * (outputs.1 - outputs.0) / (inputs.1 - inputs.0) + outputs.0
+}
+
 fn streak_div(streak: usize) -> impl IntoView {
     let font_size = match streak {
-        0 => "0",
-        1..3 => "0.5em",
-        3..10 => "1em",
-        10..20 => "1.2em",
-        20..100 => "1.5em",
-        _ => "2em",
+        0 => 0.,
+        1 => 0.2,
+        2 => 0.5,
+        3..10 => lerp((3., 10.), (0.6, 1.), streak),
+        10..20 => lerp((10., 20.), (1., 1.5), streak),
+        20..100 => lerp((20., 100.), (1.5, 3.), streak),
+        _ => 3.,
     };
 
-    let style = format!("font-size: {font_size}");
+    let style = format!("font-size: {font_size:.2}em");
 
     view! {
         <div class="streak">

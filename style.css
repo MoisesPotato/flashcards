@@ -9,7 +9,7 @@
     height: 160px;
     align-content: center;
     background: hsl(105, 78%.79%);
-    background: linear-gradient(90deg, hsl(70, 78%, 79%) 0%, hsl(140, 78%, 79%) 100%);
+    background: linear-gradient(90deg, var(--shiny-green-1) 0%, var(--shiny-green-2) 100%);
     border: none;
 }
 
@@ -78,7 +78,7 @@ body {
 }
 
 .card.wrong {
-    background: rgb(206, 81, 81);
+    background: var(--wrong);
     color: #370303;
 }
 
@@ -101,7 +101,7 @@ body {
 .answer-box {
     padding: 6px;
     gap: 10px;
-    background: linear-gradient(270deg, hsl(70, 78%, 59%) 0%, hsl(140, 78%, 59%) 100%);
+    background: linear-gradient(270deg, var(--shiny-green-1) 0%, var(--shiny-green-2) 100%);
     border-radius: 16px;
     box-shadow: 0 8px 25px rgba(79, 70, 229, 0.2);
     display: flex;
@@ -286,6 +286,12 @@ body {
 }
 
 :root {
+    --shiny-green-1: hsl(70, 78%, 79%);
+    --shiny-green-half: hsl(105, 78%, 69%);
+    --shiny-green-2: hsl(140, 78%, 59%);
+    --wrong: rgb(206, 81, 81);
+
+
     /* These are the colors in nightfox.nvim
     https://github.com/EdenEast/nightfox.nvim */
     --black: #352c24;
@@ -321,11 +327,15 @@ body {
     display: inline-block;
     margin-right: 3px;
     margin-left: 3px;
+    box-shadow: 0px 0px 6px var(--shiny-green-2);
+}
+
+.attempts {
+    display: inline-block;
 }
 
 .attempts,
 .streak {
-    display: inline-block;
     border: 1px solid var(--fg2);
     border-radius: 22px;
     padding: 4px 10px 4px 10px;
@@ -335,4 +345,12 @@ body {
 
 .streak {
     overflow: visible;
+    line-height: 1;
+    vertical-align: top;
+    display: inline-flex;
+    align-items: flex-end;
+}
+
+.fire {
+    padding-bottom: 3px;
 }
